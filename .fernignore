@@ -14,6 +14,11 @@
 #                            is what puts the DSL on the package root. Watch it
 #                            when the generator version moves: a new core
 #                            export would land here and be skipped.
+#   src/core/utils/setObjectProperty.ts and
+#   tests/unit/utils/setObjectProperty.test.ts — hand-patched to reject
+#                            __proto__, constructor, and prototype path
+#                            segments (ZEPAI-4492); Fern 3.109.3 does not have
+#                            this guard. Remove both entries when Fern adds it.
 #
 # Anything ported forward from v3 is re-added deliberately, file by file.
 .github
@@ -22,5 +27,7 @@ LICENSE
 src/ontology.ts
 tests/ontology.test.ts
 src/exports.ts
+src/core/utils/setObjectProperty.ts
+tests/unit/utils/setObjectProperty.test.ts
 .fern/replay.lock
 .fern/replay.yml
