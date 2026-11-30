@@ -5,6 +5,10 @@ on:
     branches: [main]
   pull_request:
 
+# The compile job only reads the repository.
+permissions:
+  contents: read
+
 jobs:
   compile:
     runs-on: ubuntu-latest
