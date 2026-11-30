@@ -88,6 +88,7 @@ describe("Test setObjectProperty with unsafe paths", () => {
         "a.constructor.prototype.polluted",
         "prototype",
         "a.b.prototype",
+        // The object has no "missing" key. These cases fail if the function writes part of the path first.
         "missing.__proto__.polluted",
         "missing.constructor.prototype.polluted",
     ])("ignores path %s", (path) => {
