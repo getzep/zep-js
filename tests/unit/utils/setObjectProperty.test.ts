@@ -88,6 +88,8 @@ describe("Test setObjectProperty with unsafe paths", () => {
         "a.constructor.prototype.polluted",
         "prototype",
         "a.b.prototype",
+        "missing.__proto__.polluted",
+        "missing.constructor.prototype.polluted",
     ])("ignores path %s", (path) => {
         const giveObject = { a: { b: {} } };
 
