@@ -1,3 +1,7 @@
+function isPrototypePollutingKey(key: string): boolean {
+    return key === "__proto__" || key === "constructor" || key === "prototype";
+}
+
 /**
  * Sets the value at path of object. If a portion of path doesn’t exist it’s created. This is
  * inspired by Lodash's set function, but is simplified to accommodate our use case.
@@ -9,10 +13,6 @@
  * @param value The value to set.
  * @return Returns object.
  */
-function isPrototypePollutingKey(key: string): boolean {
-    return key === "__proto__" || key === "constructor" || key === "prototype";
-}
-
 export function setObjectProperty<T extends object>(object: T, path: string, value: any): T {
     if (object == null) {
         return object;
