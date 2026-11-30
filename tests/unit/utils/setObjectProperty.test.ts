@@ -74,3 +74,28 @@ describe("Test setObjectProperty", () => {
         expect(result).toEqual(wantObject);
     });
 });
+
+describe("Test setObjectProperty with unsafe paths", () => {
+    afterEach(() => {
+        delete (Object.prototype as any).polluted;
+    });
+
+    test.each([
+        "__proto__",
+        "__proto__.polluted",
+        "constructor.prototype.polluted",
+        "a.__proto__.polluted",
+        "a.constructor.prototype.polluted",
+        "prototype",
+        "a.b.prototype",
+    ])("ignores path %s", (path) => {
+        const giveObject = { a: { b: {} } };
+
+        const result = setObjectProperty(giveObject, path, "polluted");
+
+        expect(result).toBe(giveObject);
+        expect(giveObject).toEqual({ a: { b: {} } });
+        expect(({} as any).polluted).toBeUndefined();
+        expect(Object.hasOwn(Object.prototype, "polluted")).toBe(false);
+    });
+});
